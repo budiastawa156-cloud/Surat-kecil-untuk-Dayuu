@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Spesial Untukmu</title>
+    <!-- Import Google Fonts: Poppins, Playfair Display (Awal), & Great Vibes (Akhir Cursive Estetik) -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@1,600;1,700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+            position: relative;
+            background-color: #0f1026;
+        }
+
+        /* Background Pegunungan Awal dengan Efek Bergerak */
+        .bg-container {
+            position: absolute;
+            top: -5%;
+            left: -5%;
+            width: 110%;
+            height: 110%;
+            background: url('https://images.unsplash.com/photo-1509114397022-ed747cca3f65?q=80&w=600&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            animation: moveBg 25s ease-in-out infinite alternate;
+        }
+
+        /* Lapisan Gelap di Atas Background */
+        .bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 16, 38, 0.55), rgba(40, 25, 45, 0.65));
+            z-index: 2;
+        }
+
+        /* Bingkai Kotak Transparan Melayang */
+        .bg-glow {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            transform: rotate(30deg);
+            pointer-events: none;
+            animation: floatGlow 6s ease-in-out infinite alternate;
+            z-index: 3;
+        }
+        .g1 { top: 12%; left: 8%; animation-delay: 0s; }
+        .g2 { top: 8%; right: 12%; width: 45px; height: 45px; animation-delay: 1.5s; }
+        .g3 { bottom: 40%; right: 10%; animation-delay: 3s; }
+        .g4 { bottom: 25%; left: 10%; width: 55px; height: 55px; animation-delay: 4.5s; }
+
+        .screen {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            z-index: 4;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* KOTAK FRAME KACA TRANSPARAN (INPUT KATA KUNCI) */
+        .neon-frame {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border-radius: 24px;
+            padding: 30px 22px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .neon-frame h3 {
+            font-size: 19px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        /* INPUT KATA KUNCI / NAMA */
+        .input-name {
+            width: 100%;
+            padding: 12px 18px;
+            margin-top: 18px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .input-name::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .input-name:focus {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: #ffffff;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* TOMBOL UTAMA */
+        .btn-action {
+            background: linear-gradient(135deg, #f43f5e, #be185d);
+            color: white;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.4);
+            margin-top: 18px;
+            transition: transform 0.2s;
+            width: 100%;
+        }
+        .btn-action:active {
+            transform: scale(0.95);
+        }
+
+        /* KOTAK TEKS AKHIR TRANSPARAN GLASSMORPHISM */
+        .white-message-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            padding: 30px 25px;
+            border-radius: 24px;
+            width: 100%;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            max-height: 85vh;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .avatar-gif-box {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            padding: 5px;
+        }
+
+        .avatar-gif-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .text-typing {
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-line;
+            font-weight: 400;
+            color: #ffffff;
+        }
+
+        /* FONT SALAM AWAL (PLAYFAIR DISPLAY SERIF ELEGANT) */
+        .aesthetic-start {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-style: italic;
+            font-weight: 700;
+            color: #ffe4e6;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 10px rgba(255, 228, 230, 0.3);
+        }
+
+        /* FONT SALAM AKHIR (GREAT VIBES CURSIVE/SCRIPT ESTETIK) */
+        .aesthetic-end {
+            font-family: 'Great Vibes', cursive;
+            font-size: 30px;
+            color: #fbcfe8;
+            display: block;
+            margin-top: 18px;
+            line-height: 1.3;
+            text-shadow: 0 2px 10px rgba(251, 207, 232, 0.4);
+        }
+
+        .error-msg {
+            color: #f87171;
+            font-size: 12px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        /* ANIMASI */
+        @keyframes moveBg {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.06) translate(-15px, -10px); }
+            100% { transform: scale(1.03) translate(15px, 10px); }
+        }
+        @keyframes floatGlow {
+            0% { transform: rotate(30deg) translateY(0); }
+            100% { transform: rotate(45deg) translateY(-15px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-container"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+    <div class="bg-glow g3"></div>
+    <div class="bg-glow g4"></div>
+
+    <audio id="backSound" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SCREEN 1: KATA KUNCI / INPUT NAMA -->
+    <div id="sc1" class="screen">
+        <div class="neon-frame">
+            <h3>Siapaa Namamu? ✨</h3>
+            <p style="font-size: 12px; opacity: 0.85; margin-top: 5px;">Cantik, masukkan namamu untuk membuka pesan ini 🤭</p>
+            
+            <input type="text" id="nameInput" class="input-name" placeholder="Ketik nama di sini..." autocomplete="off">
+            <p id="errorTxt" class="error-msg">Isi nama kamu dulu yaa! 😊</p>
+            
+            <button class="btn-action" onclick="checkKeyword()">Buka Pesan 🔓</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: PESAN SURAT UTAMA -->
+    <div id="sc2" class="screen hidden">
+        <div class="white-message-card">
+            <div class="avatar-gif-box">
+                <img src="panda.gif" id="pandaImg" alt="Panda Cute">
+            </div>
+            <!-- Tempat teks surat diketik -->
+            <div id="messageContent">
+                <span id="textStart" class="aesthetic-start"></span>
+                <div id="textBody" class="text-typing"></div>
+                <span id="textEnd" class="aesthetic-end"></span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const musik = document.getElementById('backSound');
+
+        // BADAN SURAT UTAMA
+        const isiBadanSurat = `Aku tahu belakangan ini hidup terasa sangat berat dan melelahkan buat kamu. Masalah yang kamu hadapi sekarang pasti menguras begitu banyak energi dan emosi.\n\nGak apa-apa kalau saat ini kamu merasa rapuh, sedih, atau bahkan ingin menangis. Kamu gak harus selalu terlihat kuat dan meyakinkan di depan semua orang.\n\nIngat yaa, aku selalu ada di sini buat kamu. Aku di sini untuk mendampingi kamu, mendengarkan semua ceritamu, dan melewati masa-masa sulit ini bersama kamu.\n\nUntuk masalah yang terjadi sekarang, jujur aku bener-bener ingin minta maaf sama kamu. Dan kalau boleh, aku juga ingin bertemu langsung sama kamu. Aku cuma ingin tahu keadaan aslimu seperti apa, karena aku khawatir kamu pura-pura kuat agar aku gak khawatir.\n\nJadi kalau kamu gak keberatan dan punya waktu, mau yaaa ketemu sama aku, kita ngobrol santai berdua.\n\nKalau kamu udah siap, chat aku yaa Dayyyy...`;
+        
+        // PENUTUP BAHASA INGGRIS PENUH SEMANGAT
+        const salamAkhir = "Keep shining, you've got this! I'll always be here supporting you. ✨🌸";
+
+        function checkKeyword() {
+            const inputVal = document.getElementById('nameInput').value.trim().toLowerCase();
+            const errorTxt = document.getElementById('errorTxt');
+
+            // 🔑 KATA KUNCI SPESIFIK NAMA DIA
+            const namaDia = "dayu";
+
+            if (inputVal === "") {
+                errorTxt.innerText = "Isi nama kamu dulu yaa! 😊";
+                errorTxt.style.display = "block";
+                return;
+            }
+
+            // PENGECEKAN KUNCI: Jika yang diketik BUKAN "dayu"
+            if (inputVal !== namaDia) {
+                errorTxt.innerText = "Ehh, pesan ini khusus cuma bisa dibuka sama Dayu yaa! 😜";
+                errorTxt.style.display = "block";
+                return;
+            }
+
+            // Memutar Musik
+            musik.play().catch(() => console.log("Musik aktif setelah interaksi."));
+
+            // Sembunyikan Error
+            errorTxt.style.display = "none";
+
+            // Pindah ke Layar Surat
+            document.getElementById('sc1').classList.add('hidden');
+            document.getElementById('sc2').classList.remove('hidden');
+
+            // Jalankan animasi dengan menyisipkan nama Dayu
+            startSuratSequence("Dayu");
+        }
+
+        function startSuratSequence(namaUser) {
+            // 1. Tampilkan Salam Awal
+            document.getElementById('textStart').innerText = `Haii ${namaUser} ✨,`;
+
+            // 2. Ketik Isi Surat Utama
+            typeWriter(isiBadanSurat, 'textBody', 40, () => {
+                // 3. Tampilkan Kalimat Bahasa Inggris di Akhir dengan font Cursive
+                document.getElementById('textEnd').innerText = salamAkhir;
+            });
+        }
+
+        function typeWriter(teks, elemenId, kecepatan, callback) {
+            let index = 0;
+            const target = document.getElementById(elemenId);
+            function jalan() {
+                if (index < teks.length) {
+                    target.innerHTML += teks.charAt(index);
+                    index++;
+                    setTimeout(jalan, kecepatan);
+                } else if (callback) {
+                    callback();
+                }
+            }
+            jalan();
+        }
+    </script>
+</body>
+</html>
